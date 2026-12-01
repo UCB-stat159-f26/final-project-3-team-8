@@ -1,0 +1,12 @@
+name: proj03
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - matplotlib
+  - scipy
+  - pytest
+  - jupyter
+  - ipykernel
