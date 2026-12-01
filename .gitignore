@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MyST site build
+_build/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary downloads from `make data`
+data/*.tmp
