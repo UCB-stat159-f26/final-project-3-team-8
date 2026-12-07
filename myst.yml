@@ -1,0 +1,34 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: 5de69749-8b49-4702-8455-137fa876153a
+  title: Policing Berkeley in Time and Space
+  description: STAT 159 Final Project (Team 8). An analysis of Berkeley Police Department calls for service, crime cases, stops, and collisions from the BPD Transparency Hub.
+  authors:
+    - name: Ju Ho Kim
+      github: jurinho17-sv
+    - name: Gwan Ho Kong
+      github: GwanHoKong
+    - name: Andrew Kim
+      github: adhkim05
+  license:
+    code: BSD-3-Clause
+    content: CC-BY-4.0
+  github: https://github.com/UCB-stat159-f26/final-project-3-team-8
+  binder: https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-8/HEAD
+  exclude:
+    - CLAUDE.md
+    - CONTRIBUTING.md
+    - instructions.md
+    - data/README.md
+  toc:
+    - file: README.md
+    - file: main.ipynb
+    - title: Analysis notebooks
+      children:
+        - file: 01-calls.ipynb
+        - file: 02-stops-collisions.ipynb
+        - file: 03-arrests-campus.ipynb
+    - file: contributions.ipynb
+site:
+  template: book-theme
