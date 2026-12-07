@@ -1,0 +1,7 @@
+factor,level,collisions,severe,severe_share
+Time of day,Day (6am-7pm),583,94,0.16123499142367068
+Time of day,Night (7pm-6am),130,31,0.23846153846153847
+Day type,Weekday,562,95,0.16903914590747332
+Day type,Weekend,151,30,0.1986754966887417
+Road user,Bicycle,362,58,0.16022099447513813
+Road user,Pedestrian,351,67,0.1908831908831909
