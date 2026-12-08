@@ -10,18 +10,18 @@ STAT 159/259 Final Project, Fall 2026, Team 8: Ju Ho Kim, Gwan Ho Kong, Andrew K
 
 The Berkeley Police Department (BPD) publishes several datasets on its [Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search): calls for service, crime incidents, stops, and traffic collisions. BPD's own annual report mostly counts each dataset on its own. We ask questions that need the datasets together, or that look at patterns in time and place: when and where people call the police, what happened after the city started sending a mental health team, whether traffic enforcement goes where crashes happen, and how the university calendar relates to calls and crime near campus.
 
-## Questions
+## Questions and answers
 
-| | Question | Notebook |
-|---|---|---|
-| Q1 | How do call volume and priority mix vary by hour of day, day of week, and ZIP code? | `01-calls.ipynb` |
-| Q2 | Did police calls for mental health crises change after the Specialized Care Unit launched on 2023-09-05? | `01-calls.ipynb` |
-| Q3 | Do the places where traffic stops are concentrated line up with collision hotspots? | `02-stops-collisions.ipynb` |
-| Q4 | In collisions involving pedestrians or cyclists, which factors are associated with a serious or fatal injury? | `02-stops-collisions.ipynb` |
-| Q5 | How does the share of calls with an "Arrest only (no Case)" disposition differ by call type and area? | `03-arrests-campus.ipynb` |
-| Q6 | Is the UC Berkeley academic calendar associated with call and crime volume near campus? | `03-arrests-campus.ipynb` |
+| | Question | Answer in one line | Notebook |
+|---|---|---|---|
+| Q1 | How do call volume and priority mix vary by hour of day, day of week, and ZIP code? | Calls follow the working day: the 4 pm hour averages 10.5 calls a day, 4.9 times the 5 am hour, and ZIP code 94704 (downtown and near campus) has 25.7% of calls. | `01-calls.ipynb` |
+| Q2 | Did police calls for mental health crises change after the Specialized Care Unit launched on 2023-09-05? | No clear drop while the SCU ran: 273 mental-health calls a month (Oct 2023 to May 2025) vs 281 in the same months two years earlier (3.0% lower, p = 0.43), about the same as the fall in all calls. | `01-calls.ipynb` |
+| Q3 | Do the places where traffic stops are concentrated line up with collision hotspots? | Mostly yes: across 142 grid cells, stops and collisions have a Spearman correlation of 0.82, though both likely follow traffic volume. | `02-stops-collisions.ipynb` |
+| Q4 | In collisions involving pedestrians or cyclists, which factors are associated with a serious or fatal injury? | Night collisions were more often severe (23.8% vs 16.1% in the day, p = 0.049, a borderline result); 17.5% of 713 such collisions since 2023 were severe. | `02-stops-collisions.ipynb` |
+| Q5 | How does the share of calls with an "Arrest only (no Case)" disposition differ by call type and area? | Pending (#6) | `03-arrests-campus.ipynb` |
+| Q6 | Is the UC Berkeley academic calendar associated with call and crime volume near campus? | Pending (#6) | `03-arrests-campus.ipynb` |
 
-<!-- TODO (#10): add a one-line answer per question once 01 to 03 and main.ipynb are merged. -->
+<!-- TODO (#10): fill in Q5 and Q6 once #6 is merged, and check all answers against main.ipynb (#8). -->
 
 `main.ipynb` brings the results together and discusses the assumptions behind them.
 
