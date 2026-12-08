@@ -1,0 +1,21 @@
+outcome,area,period,days,events,events_per_day,reference_period,reference_events_per_day,pct_change_from_reference
+Calls,ZIP 94704,instruction,1051,48941,46.566127497621316,instruction,46.566127497621316,0.0
+Calls,Rest of Berkeley,instruction,1051,131876,125.47668886774501,instruction,125.47668886774501,0.0
+Calls,ZIP 94704,finals,55,2327,42.30909090909091,instruction,46.566127497621316,-9.14191670490071
+Calls,Rest of Berkeley,finals,55,6943,126.23636363636363,instruction,125.47668886774501,0.6054309971626148
+Calls,ZIP 94704,breaks,234,8003,34.2008547008547,instruction,46.566127497621316,-26.554221837317815
+Calls,Rest of Berkeley,breaks,234,26081,111.45726495726495,instruction,125.47668886774501,-11.172931033633516
+Calls,ZIP 94704,big_game,5,235,47.0,fall_instruction_saturday,53.44615384615385,-12.061024755325278
+Calls,Rest of Berkeley,big_game,5,573,114.6,fall_instruction_saturday,123.01538461538462,-6.840920460230127
+Calls,ZIP 94704,fall_instruction_saturday,65,3474,53.44615384615385,fall_instruction_saturday,53.44615384615385,0.0
+Calls,Rest of Berkeley,fall_instruction_saturday,65,7996,123.01538461538462,fall_instruction_saturday,123.01538461538462,0.0
+Recorded cases,ZIP 94704,instruction,1051,8190,7.792578496669838,instruction,7.792578496669838,0.0
+Recorded cases,Rest of Berkeley,instruction,1051,21727,20.67269267364415,instruction,20.67269267364415,0.0
+Recorded cases,ZIP 94704,finals,55,405,7.363636363636363,instruction,7.792578496669838,-5.504495504495511
+Recorded cases,Rest of Berkeley,finals,55,1150,20.90909090909091,instruction,20.67269267364415,1.1435289982719476
+Recorded cases,ZIP 94704,breaks,234,1507,6.44017094017094,instruction,7.792578496669838,-17.355071329430306
+Recorded cases,Rest of Berkeley,breaks,234,4635,19.807692307692307,instruction,20.67269267364415,-4.184265589429681
+Recorded cases,ZIP 94704,big_game,5,45,9.0,fall_instruction_saturday,7.661538461538462,17.469879518072283
+Recorded cases,Rest of Berkeley,big_game,5,103,20.6,fall_instruction_saturday,21.338461538461537,-3.460706560922844
+Recorded cases,ZIP 94704,fall_instruction_saturday,65,498,7.661538461538462,fall_instruction_saturday,7.661538461538462,0.0
+Recorded cases,Rest of Berkeley,fall_instruction_saturday,65,1387,21.338461538461537,fall_instruction_saturday,21.338461538461537,0.0

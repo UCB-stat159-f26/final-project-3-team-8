@@ -1,6 +1,8 @@
-"""Helpers for the recorded arrest disposition analysis."""
+"""Helpers for the arrest disposition and academic calendar analyses."""
 
 import pandas as pd
+
+AREAS = ("ZIP 94704", "Rest of Berkeley")
 
 
 def flag_arrest_dispositions(dispositions):
@@ -53,3 +55,78 @@ def summarize_arrest_share(calls, group_columns):
     )
     counts["recorded_arrest_share"] = counts["recorded_arrests"] / counts["calls"]
     return counts
+
+
+def label_calendar_periods(dates, calendar):
+    """Label local calendar days using inclusive academic calendar intervals.
+
+    Parameters
+    ----------
+    dates : pandas.DatetimeIndex
+        Timezone-naive midnights representing Berkeley-local dates.
+    calendar : pandas.DataFrame
+        Intervals with start, end, and period columns. Breaks and single
+        Big Game Saturdays can override the base instruction interval.
+
+    Returns
+    -------
+    pandas.Series of str
+        Period per date, with missing labels for uncovered dates.
+
+    Raises
+    ------
+    ValueError
+        If a period or interval is invalid or overlaps are unexpected.
+    """
+    periods = ("instruction", "breaks", "finals", "big_game")
+    days = {period: pd.DatetimeIndex([]) for period in periods}
+    for start, end, period in calendar[["start", "end", "period"]].itertuples(index=False):
+        start, end = pd.Timestamp(start), pd.Timestamp(end)
+        if period not in periods or pd.isna(start) or pd.isna(end) or end < start:
+            raise ValueError(f"Invalid calendar interval: {start}, {end}, {period}")
+        if period == "big_game" and (start != end or start.day_of_week != 5):
+            raise ValueError("Big Game must be a single Saturday")
+        interval = pd.date_range(start, end)
+        if not days[period].intersection(interval).empty:
+            raise ValueError(f"Overlapping {period} intervals")
+        days[period] = days[period].append(interval)
+
+    if (
+        not days["finals"].intersection(days["instruction"].union(days["breaks"])).empty
+        or not days["big_game"].intersection(days["breaks"].union(days["finals"])).empty
+        or not days["big_game"].difference(days["instruction"]).empty
+    ):
+        raise ValueError("Unexpected overlap or Big Game outside instruction")
+
+    labels = pd.Series(pd.NA, index=dates, dtype="string", name="period")
+    for period in periods:
+        labels.loc[dates.isin(days[period])] = period
+    return labels
+
+
+def count_daily_events(events, dates):
+    """Count distinct calls or cases on each covered date in both ZIP groups.
+
+    Parameters
+    ----------
+    events : pandas.DataFrame
+        Eligible records with complete event_id, date, and area columns.
+        Dates are timezone-naive Berkeley-local midnights.
+    dates : pandas.DatetimeIndex
+        Covered dates to include, even when an area has no events.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Counts indexed by date, with one column per area.
+
+    Raises
+    ------
+    ValueError
+        If an event ID has more than one date and area combination.
+    """
+    unique = events[["event_id", "date", "area"]].drop_duplicates()
+    if unique["event_id"].duplicated().any():
+        raise ValueError("An event ID has conflicting dates or areas")
+    counts = unique.groupby(["date", "area"]).size().unstack(fill_value=0)
+    return counts.reindex(index=dates, columns=AREAS, fill_value=0)
