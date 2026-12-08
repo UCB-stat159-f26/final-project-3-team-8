@@ -48,3 +48,57 @@ def priority_mix(groups, priority):
     mix = counts.div(calls, axis=0)
     mix.insert(0, "calls", calls)
     return mix
+
+
+def is_mental_health(call_type, dispositions):
+    """Flag calls that BPD recorded as mental-health related.
+
+    Parameters
+    ----------
+    call_type : pandas.Series of str
+        The ``Call_Type`` column of the calls data.
+    dispositions : pandas.Series of str
+        The ``Dispositions`` column, a comma-separated list of outcomes.
+
+    Returns
+    -------
+    pandas.Series of bool
+        True where the call type is ``"CFS 5150 - Mentally Ill"`` or the
+        dispositions include ``"Mental Health"``. A missing value in one
+        column does not hide a match in the other.
+    """
+    return (call_type == "CFS 5150 - Mentally Ill") | dispositions.str.contains(
+        "Mental Health", regex=False, na=False
+    )
+
+
+def pair_months(monthly, start, end, years=2):
+    """Pair each month with the same calendar month some years earlier.
+
+    Parameters
+    ----------
+    monthly : pandas.Series
+        One value per month, indexed by a monthly ``pandas.PeriodIndex``.
+    start, end : str
+        First and last month of the later period, such as ``"2023-10"``.
+    years : int, optional
+        How many years back to look for the earlier month. Defaults to 2.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per later month, with columns ``before`` and ``after``.
+
+    Raises
+    ------
+    KeyError
+        If any month of either period is missing from ``monthly``.
+    """
+    after = pd.period_range(start, end, freq="M")
+    return pd.DataFrame(
+        {
+            "before": monthly.loc[after - 12 * years].to_numpy(),
+            "after": monthly.loc[after].to_numpy(),
+        },
+        index=after,
+    )
