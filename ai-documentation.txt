@@ -1,0 +1,42 @@
+AI usage documentation
+
+Each team member fills in their own section and commits it separately.
+
+Ju Ho Kim (@jurinho17-sv)
+-------------------------
+
+Tool
+
+Model/version
+
+Purpose
+
+Sample prompts
+
+Verification methods
+
+Gwan Ho Kong (@GwanHoKong)
+--------------------------
+
+Tool
+
+Model/version
+
+Purpose
+
+Sample prompts
+
+Verification methods
+
+Andrew Kim (@adhkim05)
+----------------------
+
+Tool
+
+Model/version
+
+Purpose
+
+Sample prompts
+
+Verification methods
