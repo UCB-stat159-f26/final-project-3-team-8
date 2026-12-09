@@ -6,14 +6,26 @@ Ju Ho Kim (@jurinho17-sv)
 -------------------------
 
 Tool
+Claude Code (Anthropic), used in VS Code.
 
 Model/version
+Claude Opus 5.5 (claude-opus-5-5).
 
 Purpose
+- Planning: checked each proposal question against the actual BPD dataset columns, which showed Q1, Q4, and Q5 could not be answered as written, and drafted issues #1 to #11, CONTRIBUTING.md, and team messages. I made every design decision.
+- Data and repo setup (#2, #3): wrote the repo skeleton, the data snapshots, the codebook, and bpd.data.load.
+- Q1 and Q2 (#4): wrote bpd/calls.py, its tests, and 01-calls.ipynb. It found that the Mental Health disposition jumped in July 2021 because recording changed, and that the SCU closed at the end of May 2025, which changed the Q2 window.
+- Review of PR #17: reran the tests and the notebook, and recomputed two headline numbers with independent code.
 
 Sample prompts
+- "Read the proposal and the course page, design a minimal full-credit workflow with clear per-member issues and cross-review, and stress-test the design by asking me questions."
+- "Continue Project 3, prioritize what I can do now, and commit in small steps."
+- "Check Proj 3 members' progress and handle what is on my side."
 
 Verification methods
+- Ran make env, make test, and make all from a fresh clone, and confirmed a direct push to main is rejected.
+- Re-ran every codebook number against the snapshot. Two claims were wrong (the incident-type count and the priority levels) and were fixed before commit.
+- Compared every key-findings number in 01-calls.ipynb with the saved tables, and checked how the Q2 result changed under different windows before choosing one.
 
 Gwan Ho Kong (@GwanHoKong)
 --------------------------
