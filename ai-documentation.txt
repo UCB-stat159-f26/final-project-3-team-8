@@ -31,14 +31,56 @@ Gwan Ho Kong (@GwanHoKong)
 --------------------------
 
 Tool
+Claude (Anthropic).
 
 Model/version
+Claude Opus 5.5 (claude-opus-5-5).
 
 Purpose
+- Q3 and Q4 (#5): used Claude as a coding and writing assistant while developing
+  bpd/traffic.py, tests/test_traffic.py, and 02-stops-collisions.ipynb. It helped
+  draft helper functions, unit tests, plotting code, and explanations of the
+  statistical methods and limitations.
+- Analysis design: asked Claude to review the use of a common spatial grid for
+  traffic stops and collisions, the use of Spearman correlation as a descriptive
+  measure, and the chi-square comparison of severe injuries during day and night.
+  I made the final decisions about data filtering, definitions, tests, and claims.
+- Website and documentation (#7 and #10): used Claude to help organize the MyST
+  configuration, GitHub Pages workflow, Binder setup, and README instructions.
+- Revision and debugging: used Claude to help diagnose code, environment, and Git
+  problems and to improve wording after teammate review. I read and revised all
+  suggested code and prose before committing it.
 
-Sample prompts
+Sample prompts (paraphrased)
+- "Help me write small, testable Python functions for converting Web Mercator
+  coordinates, filtering points to Berkeley, counting observations on a common
+  grid, classifying pedestrian and bicycle collisions, and identifying severe
+  injuries. Include NumPy-style docstrings and tests using hand-made data."
+- "Review this plan for comparing traffic-stop and collision hotspots. Both
+  datasets should use the same date window and grid. Is Spearman correlation
+  appropriate, and what limitations should I explain?"
+- "Help me summarize severe-injury rates for pedestrian and cyclist collisions.
+  Use only one chi-square test for the day-versus-night comparison and clearly
+  distinguish descriptive associations from causal conclusions."
+- "Review the notebook's Key findings against its outputs and identify numbers,
+  sample definitions, or statistical claims that need to be checked."
+- "Help me configure a MyST site with GitHub Pages and Binder and write concise
+  README instructions for reproducing the analysis."
 
 Verification methods
+- Ran the traffic helper tests and executed 02-stops-collisions.ipynb from top to
+  bottom to confirm that the code completed and regenerated the tables and figures.
+- Compared the notebook's reported Q3 counts with outputs/q3-grid-counts.csv and
+  checked that the reported 7,446 traffic stops, 1,963 collisions, 142 active
+  cells, and Spearman correlation of 0.82 used the same in-grid sample.
+- Recomputed the Q4 severe-injury share as 125 / 713 = 17.5% and checked the
+  day-versus-night contingency table and chi-square output directly.
+- Used teammate review as an additional check. The review found discrepancies,
+  including a stop count that still included observations outside the grid; I
+  corrected the notebook and clarified the sample before the PR was merged.
+- Checked that the saved figures and CSV files matched the final notebook output,
+  and tested the website, GitHub Pages configuration, and Binder link rather than
+  accepting Claude's suggested configuration without verification.
 
 Andrew Kim (@adhkim05)
 ----------------------
