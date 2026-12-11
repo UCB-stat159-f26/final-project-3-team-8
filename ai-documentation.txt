@@ -86,11 +86,28 @@ Andrew Kim (@adhkim05)
 ----------------------
 
 Tool
+ChatGPT (OpenAI) and OpenAI Codex, used with a local development environment.
 
 Model/version
+ChatGPT (GPT-6.2) and OpenAI Codex (GPT-6-based). The exact model versions used throughout the project could not be verified.
 
 Purpose
+- Project planning and setup: used ChatGPT to break down my assigned tasks, set up a local development environment, and better understand the team's Git workflow.
+- Q5 and Q6 (#6): used ChatGPT and Codex to help develop the analysis notebook, helper functions, unit tests, and visualizations. AI also helped identify data inconsistencies, handle missing values, and organize the UC Berkeley academic calendar data.
+- Analysis design: discussed how to define recorded arrest rates, select appropriate denominators, and compare daily police activity across different academic calendar periods. Reviewed the assumptions and limitations of these comparisons.
+- Pull request reviews: used AI to assist with checking my teammates' code, reproducing numerical results, and identifying discrepancies before approving their pull requests.
+- Main narrative and documentation (#8 and #9): used AI to help summarize the research findings and organize the project documentation.
 
-Sample prompts
+Sample prompts (paraphrased)
+- "Review the project instructions and my assigned issues, and help me plan the steps needed to complete Q5 and Q6."
+- "Inspect the Calls for Service dataset and determine how arrest dispositions, missing values, and ZIP codes should be handled when calculating recorded arrest rates."
+- "Help compare daily calls and cases across UC Berkeley's instructional periods, finals, breaks, and Big Game dates using a common date window."
+- "Summarize the six research questions using the existing notebook results and figures without introducing new analyses or unsupported claims."
 
 Verification methods
+- Ran the unit tests and executed the analysis notebooks in a fresh kernel to check that the code ran successfully and reproduced the expected outputs.
+- Used separate calculations to verify key numerical findings, including the overall recorded arrest share of 4,165 / 349,108 = 1.19%.
+- Checked academic calendar dates against official UC Berkeley sources and reviewed the filtering criteria and denominators used in the analyses.
+- Manually inspected the generated figures and reviewed the written findings against the notebook outputs.
+- Used teammate reviews as an additional verification step. My reviewer independently reproduced the headline results for Q5 and Q6 before merging the pull request.
+- Checked that the main narrative was consistent with the individual analysis notebooks and that its figures matched the saved outputs.
