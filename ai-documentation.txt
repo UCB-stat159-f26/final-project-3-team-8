@@ -1,6 +1,6 @@
 AI usage documentation
 
-Each team member fills in their own section and commits it separately.
+Each team member wrote their own section.
 
 Ju Ho Kim (@jurinho17-sv)
 -------------------------

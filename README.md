@@ -79,10 +79,10 @@ make test                 # run the tests in tests/
 make all                  # run every notebook top to bottom, in order
 ```
 
-- `make all` runs `01-` to `03-` first, then `main.ipynb` and `contributions.ipynb`, which read the figures and tables the analysis notebooks save.
+- `make all` runs `01-` to `03-` first, then `main.ipynb`, which shows the figures the analysis notebooks save, and `contributions.ipynb`.
 - If `conda activate` says "Run 'conda init' before 'conda activate'" (for example on DataHub), run `eval "$(conda shell.bash hook)"` first, then `conda activate proj03`.
 - To run the notebooks in Jupyter with the same environment, register it once: `python -m ipykernel install --user --name proj03`, then pick that kernel.
-- Any step with randomness uses the seed 159.
+- The analysis has no random steps, so every run gives the same results.
 
 **No install:** click the Binder badge at the top to open the repository in Jupyter in your browser.
 
