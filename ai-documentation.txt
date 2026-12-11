@@ -1,0 +1,113 @@
+AI usage documentation
+
+Each team member fills in their own section and commits it separately.
+
+Ju Ho Kim (@jurinho17-sv)
+-------------------------
+
+Tool
+Claude Code (Anthropic), used in VS Code.
+
+Model/version
+Claude Opus 5.5 (claude-opus-5-5).
+
+Purpose
+- Planning: checked each proposal question against the actual BPD dataset columns, which showed Q1, Q4, and Q5 could not be answered as written, and drafted issues #1 to #11, CONTRIBUTING.md, and team messages. I made every design decision.
+- Data and repo setup (#2, #3): wrote the repo skeleton, the data snapshots, the codebook, and bpd.data.load.
+- Q1 and Q2 (#4): wrote bpd/calls.py, its tests, and 01-calls.ipynb. It found that the Mental Health disposition jumped in July 2021 because recording changed, and that the SCU closed at the end of May 2025, which changed the Q2 window.
+- Review of PR #17: reran the tests and the notebook, and recomputed two headline numbers with independent code.
+
+Sample prompts
+- "Read the proposal and the course page, design a minimal full-credit workflow with clear per-member issues and cross-review, and stress-test the design by asking me questions."
+- "Continue Project 3, prioritize what I can do now, and commit in small steps."
+- "Check Proj 3 members' progress and handle what is on my side."
+
+Verification methods
+- Ran make env, make test, and make all from a fresh clone, and confirmed a direct push to main is rejected.
+- Re-ran every codebook number against the snapshot. Two claims were wrong (the incident-type count and the priority levels) and were fixed before commit.
+- Compared every key-findings number in 01-calls.ipynb with the saved tables, and checked how the Q2 result changed under different windows before choosing one.
+
+Gwan Ho Kong (@GwanHoKong)
+--------------------------
+
+Tool
+Claude (Anthropic).
+
+Model/version
+Claude Opus 5.5 (claude-opus-5-5).
+
+Purpose
+- Q3 and Q4 (#5): used Claude as a coding and writing assistant while developing
+  bpd/traffic.py, tests/test_traffic.py, and 02-stops-collisions.ipynb. It helped
+  draft helper functions, unit tests, plotting code, and explanations of the
+  statistical methods and limitations.
+- Analysis design: asked Claude to review the use of a common spatial grid for
+  traffic stops and collisions, the use of Spearman correlation as a descriptive
+  measure, and the chi-square comparison of severe injuries during day and night.
+  I made the final decisions about data filtering, definitions, tests, and claims.
+- Website and documentation (#7 and #10): used Claude to help organize the MyST
+  configuration, GitHub Pages workflow, Binder setup, and README instructions.
+- Revision and debugging: used Claude to help diagnose code, environment, and Git
+  problems and to improve wording after teammate review. I read and revised all
+  suggested code and prose before committing it.
+
+Sample prompts (paraphrased)
+- "Help me write small, testable Python functions for converting Web Mercator
+  coordinates, filtering points to Berkeley, counting observations on a common
+  grid, classifying pedestrian and bicycle collisions, and identifying severe
+  injuries. Include NumPy-style docstrings and tests using hand-made data."
+- "Review this plan for comparing traffic-stop and collision hotspots. Both
+  datasets should use the same date window and grid. Is Spearman correlation
+  appropriate, and what limitations should I explain?"
+- "Help me summarize severe-injury rates for pedestrian and cyclist collisions.
+  Use only one chi-square test for the day-versus-night comparison and clearly
+  distinguish descriptive associations from causal conclusions."
+- "Review the notebook's Key findings against its outputs and identify numbers,
+  sample definitions, or statistical claims that need to be checked."
+- "Help me configure a MyST site with GitHub Pages and Binder and write concise
+  README instructions for reproducing the analysis."
+
+Verification methods
+- Ran the traffic helper tests and executed 02-stops-collisions.ipynb from top to
+  bottom to confirm that the code completed and regenerated the tables and figures.
+- Compared the notebook's reported Q3 counts with outputs/q3-grid-counts.csv and
+  checked that the reported 7,446 traffic stops, 1,963 collisions, 142 active
+  cells, and Spearman correlation of 0.82 used the same in-grid sample.
+- Recomputed the Q4 severe-injury share as 125 / 713 = 17.5% and checked the
+  day-versus-night contingency table and chi-square output directly.
+- Used teammate review as an additional check. The review found discrepancies,
+  including a stop count that still included observations outside the grid; I
+  corrected the notebook and clarified the sample before the PR was merged.
+- Checked that the saved figures and CSV files matched the final notebook output,
+  and tested the website, GitHub Pages configuration, and Binder link rather than
+  accepting Claude's suggested configuration without verification.
+
+Andrew Kim (@adhkim05)
+----------------------
+
+Tool
+ChatGPT (OpenAI) and OpenAI Codex, used with a local development environment.
+
+Model/version
+ChatGPT (GPT-6.2) and OpenAI Codex (GPT-6-based). The exact model versions used throughout the project could not be verified.
+
+Purpose
+- Project planning and setup: used ChatGPT to break down my assigned tasks, set up a local development environment, and better understand the team's Git workflow.
+- Q5 and Q6 (#6): used ChatGPT and Codex to help develop the analysis notebook, helper functions, unit tests, and visualizations. AI also helped identify data inconsistencies, handle missing values, and organize the UC Berkeley academic calendar data.
+- Analysis design: discussed how to define recorded arrest rates, select appropriate denominators, and compare daily police activity across different academic calendar periods. Reviewed the assumptions and limitations of these comparisons.
+- Pull request reviews: used AI to assist with checking my teammates' code, reproducing numerical results, and identifying discrepancies before approving their pull requests.
+- Main narrative and documentation (#8 and #9): used AI to help summarize the research findings and organize the project documentation.
+
+Sample prompts (paraphrased)
+- "Review the project instructions and my assigned issues, and help me plan the steps needed to complete Q5 and Q6."
+- "Inspect the Calls for Service dataset and determine how arrest dispositions, missing values, and ZIP codes should be handled when calculating recorded arrest rates."
+- "Help compare daily calls and cases across UC Berkeley's instructional periods, finals, breaks, and Big Game dates using a common date window."
+- "Summarize the six research questions using the existing notebook results and figures without introducing new analyses or unsupported claims."
+
+Verification methods
+- Ran the unit tests and executed the analysis notebooks in a fresh kernel to check that the code ran successfully and reproduced the expected outputs.
+- Used separate calculations to verify key numerical findings, including the overall recorded arrest share of 4,165 / 349,108 = 1.19%.
+- Checked academic calendar dates against official UC Berkeley sources and reviewed the filtering criteria and denominators used in the analyses.
+- Manually inspected the generated figures and reviewed the written findings against the notebook outputs.
+- Used teammate reviews as an additional verification step. My reviewer independently reproduced the headline results for Q5 and Q6 before merging the pull request.
+- Checked that the main narrative was consistent with the individual analysis notebooks and that its figures matched the saved outputs.
